@@ -6,7 +6,7 @@ router.post("/add", (req, res) => {
     const payload = req.body;
     const newMedia = new Media(payload);
 
-    newMedia.save()
+    newMedia.save() //Save new media in the db
         .then(() => {
             res.json({message: 'Media added successfully', media: newMedia});
         })
@@ -28,8 +28,8 @@ router.get("/", (req, res) => {
 });
 
 router.put("/update/:id", async (req, res) => {
-    const mediaId = req.params.id; // Get the ID from the route parameter
-    const payload = req.body; // Data from the client to update the media
+    const mediaId = req.params.id; // Get the ID 
+    const payload = req.body; // Data to update the media
 
     try {
         // Find the document to update and directly update it
@@ -103,8 +103,8 @@ router.get("/report", async (req, res) => {
                     _id: null,
                     totalLikes: { $sum: { $size: "$likes" } },
                     totalDislikes: { $sum: { $size: "$dislikes" } },
-                    totalMedia: { $sum: 1 },
-                    totalVideos: { $sum: { $cond: [{ $eq: ["$type", "Video"] }, 1, 0] } },
+                    totalMedia: { $sum: 1 }, //for each media increment by 1
+                    totalVideos: { $sum: { $cond: [{ $eq: ["$type", "Video"] }, 1, 0] } }, //type eka video wena ewa count krnw
                     totalImages: { $sum: { $cond: [{ $eq: ["$type", "Image"] }, 1, 0] } }
                 }
             },
@@ -135,6 +135,7 @@ router.get("/report", async (req, res) => {
             success: true,
             data: {
                 mediaDetails: mediaReport,
+                //if totals empty it will show 0
                 totals: totals.length > 0 ? totals[0] : { totalLikes: 0, totalDislikes: 0, totalMedia: 0, totalVideos: 0, totalImages: 0, categoryCounts: {} },
                 categoryDetails: categoryCounts
             }

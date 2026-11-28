@@ -19,6 +19,7 @@ const MediaCard = ({ media, handleLike, handleDislike }) => {
                 <CardMedia
                     component="iframe"
                     height="250"
+                    allowFullScreen = {true}
                     src={media.content}
                     title={media.title}
                 />

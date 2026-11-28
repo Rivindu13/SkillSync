@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="footer-container">
           <div className="footer-info">
             <h3>Skill Sync</h3>
-            <p>SLIIT Malabe Campus, New Kandy Rd, Malabe</p>
+            <p>University of Sri Jayewardenapura</p>
             <p>Email: info@skillsync.com</p>
             <p>Phone: +94 75 494 7171</p>
           </div>

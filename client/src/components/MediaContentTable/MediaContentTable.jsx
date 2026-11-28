@@ -12,7 +12,7 @@ const MediaContentTable = ({ media, handleRequest, generateReport }) => {
   const filteredMedia = media.filter((item) =>
     Object.values(item).some(
       (value) =>
-        typeof value === "string" &&
+        typeof value === "string" &&    //search with any string value
         value.toLowerCase().includes(searchTerm.toLowerCase())
     )
   );

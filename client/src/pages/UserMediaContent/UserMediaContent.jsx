@@ -76,6 +76,7 @@ const UserMediaContent = () => {
        
     };
 
+    //search function
     return (
         <div className={Styles.container}>
             <Grid container spacing={2} sx={{ justifyContent: "center", display: "flex" }}>
@@ -113,6 +114,7 @@ const UserMediaContent = () => {
                             <MenuItem value="All">All Categories</MenuItem>
                             <MenuItem value="Photography">Photography</MenuItem>
                             <MenuItem value="YouTube">YouTube</MenuItem>
+                            <MenuItem value="Blog">Blog</MenuItem>
                         </Select>
                     </FormControl>
                 </Grid>

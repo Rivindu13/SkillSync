@@ -23,12 +23,13 @@ const mediaSchema = new Schema({
         type: String,
         required: false
     },
-    likes: [{ // Array of user IDs who liked the media
+    likes: [{ 
+        //This is an array, user ge id eka store krgnnwa
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
-        default: []
+        default: [] //Media ekk create kraddi likes array eka null 
     }],
-    dislikes: [{ // Array of user IDs who disliked the media
+    dislikes: [{ 
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         default: []

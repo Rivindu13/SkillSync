@@ -148,8 +148,9 @@ class PortfolioAdmin extends Component {
           </div>
           <p>Total Posts: {numPosts}</p>
           <button className="btn-portfolio btn-success">
-          
-              Create
+              
+          <a href="/add" className="Service-btn">Create</a>
+              
           </button>
           
         </div>
